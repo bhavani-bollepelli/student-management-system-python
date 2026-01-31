@@ -1,0 +1,131 @@
+
+def add_student(students, name, marks):
+    students[name] = marks
+
+
+def get_topper(students):
+    topper = max(students, key=students.get)
+    return topper, students[topper]
+
+
+def get_average(students):
+    total_marks = sum(students.values())
+    return total_marks / len(students)
+
+
+def count_pass_fail(students):
+    pass_count = 0
+    fail_count = 0
+    for marks in students.values():
+        if marks >= 40:
+            pass_count += 1
+        else:
+            fail_count += 1
+    return pass_count, fail_count
+
+
+def get_valid_int(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Enter a valid number.")
+
+
+def get_valid_name(prompt):
+    while True:
+        name = input(prompt).strip()
+        if name.isalpha():
+            return name
+        else:
+            print(" Name must contain only letters.")
+
+
+# -------- MAIN PROGRAM --------
+
+students = {}
+
+print("""
+1. Add student
+2. View all students
+3. Get topper
+4. Get average
+5. Count pass and fail
+6. Search student
+7. Update student marks
+8. Delete student
+9. Exit
+""")
+
+while True:
+    choice = get_valid_int("Enter your choice: ")
+
+    if choice == 1:
+        n = get_valid_int("How many students to add: ")
+        for _ in range(n):
+            name = get_valid_name("Enter student name: ")
+            marks = get_valid_int("Enter marks (0-100): ")
+            if 0 <= marks <= 100:
+                add_student(students, name, marks)
+            else:
+                print("Marks must be between 0 and 100")
+
+    elif choice == 2:
+        if students:
+            print(students)
+        else:
+            print("No students added yet.")
+
+    elif choice == 3:
+        if students:
+            name, marks = get_topper(students)
+            print(f"Topper: {name} ({marks})")
+        else:
+            print("No students added yet.")
+
+    elif choice == 4:
+        if students:
+            print("Average marks:", get_average(students))
+        else:
+            print("No students added yet.")
+
+    elif choice == 5:
+        if students:
+            p, f = count_pass_fail(students)
+            print("Pass:", p, "Fail:", f)
+        else:
+            print("No students added yet.")
+
+    elif choice == 6:
+        name = get_valid_name("Enter name to search: ")
+        if name in students:
+            print(f"{name} → {students[name]}")
+        else:
+            print("Student not found")
+
+    elif choice == 7:
+        name = get_valid_name("Enter name to update: ")
+        if name in students:
+            marks = get_valid_int("Enter new marks: ")
+            if 0 <= marks <= 100:
+                students[name] = marks
+                print("Marks updated")
+            else:
+                print("Invalid marks")
+        else:
+            print("Student not found")
+
+    elif choice == 8:
+        name = get_valid_name("Enter name to delete: ")
+        if name in students:
+            del students[name]
+            print("Student deleted")
+        else:
+            print("Student not found")
+
+    elif choice == 9:
+        print("Exiting program...")
+        break
+
+    else:
+        print("Invalid choice")
